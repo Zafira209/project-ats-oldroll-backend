@@ -1,3 +1,4 @@
+
 import { Request, Response } from "express";
 import { ResultSetHeader, RowDataPacket } from "mysql2";
 import db from "../config/dbCloudinary";
@@ -15,7 +16,7 @@ interface Product extends RowDataPacket {
     gambar: string | null;
 }
 
-// Menampilkan semua produk
+// MENAMPILKAN SEMUA PRODUK
 const getProducts = async (req: Request, res: Response) => {
     try {
         const [products] = await db.execute<Product[]>(
@@ -29,14 +30,17 @@ const getProducts = async (req: Request, res: Response) => {
             message: "Data produk berhasil diambil",
             data: products
         });
+
     } catch (error) {
+        console.error("ERROR GET PRODUCTS:", error);
+
         return res.status(500).json({
             message: "Gagal mengambil data produk"
         });
     }
 };
 
-// Menampilkan detail produk
+// MENAMPILKAN DETAIL PRODUK
 const getProductById = async (req: Request, res: Response) => {
     try {
         const { id } = req.params;
@@ -59,14 +63,17 @@ const getProductById = async (req: Request, res: Response) => {
             message: "Detail produk berhasil diambil",
             data: products[0]
         });
+
     } catch (error) {
+        console.error("ERROR GET PRODUCT BY ID:", error);
+
         return res.status(500).json({
             message: "Gagal mengambil detail produk"
         });
     }
 };
 
-// Menambahkan produk
+// MENAMBAHKAN PRODUK
 const createProduct = async (req: Request, res: Response) => {
     try {
         const {
@@ -130,13 +137,15 @@ const createProduct = async (req: Request, res: Response) => {
         });
 
     } catch (error) {
+        console.error("ERROR CREATE PRODUCT:", error);
+
         return res.status(500).json({
             message: "Gagal menambahkan produk"
         });
     }
 };
 
-// Mengubah produk
+// MENGUBAH PRODUK
 const updateProduct = async (req: Request, res: Response) => {
     try {
         const { id } = req.params;
@@ -203,13 +212,15 @@ const updateProduct = async (req: Request, res: Response) => {
         });
 
     } catch (error) {
+        console.error("ERROR UPDATE PRODUCT:", error);
+
         return res.status(500).json({
             message: "Gagal mengubah produk"
         });
     }
 };
 
-// Menghapus produk
+// MENGHAPUS PRODUK
 const deleteProduct = async (req: Request, res: Response) => {
     try {
         const { id } = req.params;
@@ -235,6 +246,8 @@ const deleteProduct = async (req: Request, res: Response) => {
         });
 
     } catch (error) {
+        console.error("ERROR DELETE PRODUCT:", error);
+
         return res.status(500).json({
             message: "Gagal menghapus produk"
         });
